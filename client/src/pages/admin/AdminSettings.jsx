@@ -38,26 +38,22 @@ const AdminSettings = () => {
 
   // Optimized geocoding with visual feedback
   useEffect(() => {
-    // Only search if UNLOCKED and address is substantial
     if (!isLocked && form.address && form.address.trim().length > 10) {
       if (searchTimeout.current) clearTimeout(searchTimeout.current);
-      
-      setIsSearching(true);
+
       searchTimeout.current = setTimeout(async () => {
+        setIsSearching(true);
         try {
-          // 1. Update the Map URL immediately using text (this is most stable)
           setMapUrl(`https://www.google.com/maps?q=${encodeURIComponent(form.address)}&z=17&output=embed`);
 
-          // 2. Background attempt for precision coordinates (for directions feature)
           const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(form.address)}&limit=1`);
           const data = await res.json();
-          
+
           if (data && data.length > 0) {
             const newLat = parseFloat(data[0].lat);
             const newLng = parseFloat(data[0].lon);
-            
-            // Only update form if coordinates are valid and different
-            setForm(prev => {
+
+            setForm((prev) => {
               if (Math.abs(prev.lat - newLat) < 0.0001 && Math.abs(prev.lng - newLng) < 0.0001) return prev;
               return { ...prev, lat: newLat, lng: newLng };
             });
@@ -67,7 +63,7 @@ const AdminSettings = () => {
         } finally {
           setIsSearching(false);
         }
-      }, 2000); // Longer 2s debounce for maximum typing stability
+      }, 2000);
     }
 
     return () => {

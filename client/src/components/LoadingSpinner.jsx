@@ -20,7 +20,7 @@ const LoadingSpinner = ({ fullPage = true }) => {
 
         {/* Branding Protocol */}
         <div className="mt-12 text-center">
-          <h2 className="logo-heritage text-3xl text-ink tracking-tighter lowercase">HABIBI</h2>
+          <h2 className="logo-heritage text-3xl text-ink tracking-tighter lowercase">URBAN</h2>
           <div className="h-px w-8 bg-accent/30 mx-auto mt-4" />
           <p className="text-whisper text-[9px] text-accent tracking-[0.5em] mt-6 opacity-40">Synchronizing . Protocol</p>
         </div>

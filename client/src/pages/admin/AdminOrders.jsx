@@ -1,19 +1,11 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { adminApi } from '../../lib/axios';
 import AdminLayout from '../../components/AdminLayout';
 import toast from 'react-hot-toast';
-import { ChevronDown, ExternalLink, Package, MessageSquare, Truck, CheckCircle2, Clock, Ban, Trash2, MapPin } from 'lucide-react';
+import { ChevronDown, ExternalLink, Package, MessageSquare, Truck, Trash2, MapPin } from 'lucide-react';
 
 const statuses = ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
-const statusIcons = {
-  pending: Clock,
-  confirmed: CheckCircle2,
-  processing: Package,
-  shipped: Truck,
-  delivered: CheckCircle2,
-  cancelled: Ban,
-};
 
 const AdminOrders = () => {
   const queryClient = useQueryClient();
@@ -23,7 +15,7 @@ const AdminOrders = () => {
   const { data, isLoading } = useQuery({
     queryKey: ['admin-orders', page, statusFilter],
     queryFn: () => adminApi.get('/admin/orders', { params: { page, limit: 10, status: statusFilter || undefined } }).then((r) => r.data),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 
   const updateStatusMutation = useMutation({
@@ -221,7 +213,7 @@ const AdminOrders = () => {
                                     // Format Indian number for wa.me (needs country code, no +)
                                     const rawPhone = order.customerDetails.phone.replace(/[^0-9]/g, '');
                                     const waPhone = rawPhone.startsWith('91') ? rawPhone : `91${rawPhone}`;
-                                    return `https://wa.me/${waPhone}?text=${encodeURIComponent(`Greetings. Your acquisition ${order.orderId} from HABIBI has been archived. We invite you to document your legacy here: ${baseUrl}/order-review/${order._id}`)}`;
+                                    return `https://wa.me/${waPhone}?text=${encodeURIComponent(`Greetings. Your acquisition ${order.orderId} from URBAN has been archived. We invite you to document your legacy here: ${baseUrl}/order-review/${order._id}`)}`;
                                   })()}
                                   target="_blank" 
                                   rel="noreferrer" 

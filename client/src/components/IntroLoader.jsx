@@ -38,17 +38,17 @@ const IntroLoader = ({ onComplete }) => {
       {/* ── Geometric Silence Reveal ── */}
       <div className="relative z-10 flex flex-col items-center text-center">
         <p className="text-whisper mb-12 opacity-0 animate-fade-in" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
-          Heritage . Identity . Future
+          Street Culture . Identity . Future
         </p>
 
         <div className="overflow-hidden">
-          <h1 
+          <h1
             className="logo-heritage text-[12vw] md:text-[8rem] leading-none tracking-tight opacity-0"
-            style={{ 
-              animation: 'reveal-text 2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards' 
+            style={{
+              animation: 'reveal-text 2s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards',
             }}
           >
-            HABIBI
+            URBAN
           </h1>
         </div>
 
@@ -56,10 +56,10 @@ const IntroLoader = ({ onComplete }) => {
           <p className="text-whisper opacity-40">
             {progress < 10 ? `00${progress}` : progress < 100 ? `0${progress}` : progress} . Archive . Loading
           </p>
-          
+
           <div className="w-48 h-px bg-border/20 relative overflow-hidden">
-            <div 
-              className="absolute inset-y-0 left-0 bg-accent transition-all duration-300 ease-out" 
+            <div
+              className="absolute inset-y-0 left-0 bg-accent transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -68,14 +68,14 @@ const IntroLoader = ({ onComplete }) => {
 
       <style>{`
         @keyframes reveal-text {
-          from { 
-            opacity: 0; 
-            transform: translateY(100%); 
+          from {
+            opacity: 0;
+            transform: translateY(100%);
             letter-spacing: 0.5em;
           }
-          to { 
-            opacity: 1; 
-            transform: translateY(0); 
+          to {
+            opacity: 1;
+            transform: translateY(0);
             letter-spacing: 0.05em;
           }
         }

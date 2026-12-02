@@ -7,6 +7,7 @@ server/node_modules/
 client/dist/
 client/build/
 server/dist/
+server/uploads/
 
 # Environment
 .env

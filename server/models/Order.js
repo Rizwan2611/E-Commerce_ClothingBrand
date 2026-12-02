@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const mongoose = require('mongoose');
 
 const orderSchema = new mongoose.Schema(
@@ -47,6 +48,11 @@ const orderSchema = new mongoose.Schema(
       enum: ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'],
       default: 'pending',
     },
+    customerDeliveryStatus: {
+      type: String,
+      enum: ['pending', 'delivered', 'not_received'],
+      default: 'pending',
+    },
     statusHistory: [
       {
         status: String,
@@ -73,23 +79,23 @@ const orderSchema = new mongoose.Schema(
       isQualityVerified: { type: Boolean, default: false },
       isSizeVerified: { type: Boolean, default: false },
       isIntegrityVerified: { type: Boolean, default: false },
-      verifiedAt: Date
+      verifiedAt: Date,
     },
     isVerified: {
       type: Boolean,
-      default: false
+      default: false,
     },
   },
   { timestamps: true }
 );
 
-// Auto-generate order ID
+// Auto-generate collision-free order ID (safe across concurrent requests and order deletions)
 orderSchema.pre('save', async function () {
   if (!this.orderId) {
-    const count = await mongoose.model('Order').countDocuments();
-    this.orderId = `ORD-${String(count + 1).padStart(6, '0')}`;
+    const timePart = Date.now().toString(36).toUpperCase();
+    const randPart = crypto.randomBytes(2).toString('hex').toUpperCase();
+    this.orderId = `ORD-${timePart}-${randPart}`;
   }
-  // NOTE: statusHistory is managed explicitly by controllers to avoid duplicates
 });
 
 module.exports = mongoose.model('Order', orderSchema);

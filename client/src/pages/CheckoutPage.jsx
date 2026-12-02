@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/axios';
 import toast from 'react-hot-toast';
-import { Package, CheckCircle } from 'lucide-react';
 
 const CheckoutPage = () => {
   const { cart, totalPrice, clearCart } = useCart();
@@ -24,6 +23,12 @@ const CheckoutPage = () => {
     paymentMethod: 'cod',
     notes: '',
   });
+
+  useEffect(() => {
+    if (cart.length === 0 && !success) {
+      navigate('/cart', { replace: true });
+    }
+  }, [cart.length, success, navigate]);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -78,17 +83,18 @@ const CheckoutPage = () => {
           Total Amount: Rs. {success.totalAmount?.toLocaleString()}
         </p>
         <div className="flex gap-12 items-center">
-          <button onClick={() => navigate('/orders')} className="text-whisper text-accent border-b border-accent pb-1 interactive">View Orders</button>
-          <button onClick={() => navigate('/shop')} className="text-whisper opacity-40 interactive">Return to Archive</button>
+          <button onClick={() => navigate('/orders')} className="text-whisper text-accent border-b border-accent pb-1 interactive">
+            View Orders
+          </button>
+          <button onClick={() => navigate('/shop')} className="text-whisper opacity-40 interactive">
+            Return to Archive
+          </button>
         </div>
       </div>
     );
   }
 
-  if (cart.length === 0) {
-    navigate('/cart');
-    return null;
-  }
+  if (cart.length === 0) return null;
 
   return (
     <div className="bg-canvas geometric-grid min-h-screen section-quiet px-6 sm:px-12 lg:px-24">
@@ -103,53 +109,80 @@ const CheckoutPage = () => {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
         {/* Form Fields */}
         <div className="lg:col-span-8 space-y-16">
-          {/* Identity */}
           <div className="animate-fade-in">
             <p className="text-whisper mb-12">01 . Identity</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
               <div className="space-y-4">
                 <label className="text-whisper opacity-40">Full Name</label>
-                <input name="name" value={form.name} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-border py-4 text-whisper focus:outline-none focus:border-accent" required />
+                <input
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  className="w-full bg-transparent border-b border-border py-4 text-whisper focus:outline-none focus:border-accent"
+                  required
+                />
               </div>
               <div className="space-y-4">
                 <label className="text-whisper opacity-40">Phone Signature</label>
-                <input name="phone" value={form.phone} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-border py-4 text-whisper focus:outline-none focus:border-accent" required />
+                <input
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  className="w-full bg-transparent border-b border-border py-4 text-whisper focus:outline-none focus:border-accent"
+                  required
+                />
               </div>
             </div>
           </div>
 
-          {/* Logistics */}
           <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <p className="text-whisper mb-12">02 . Logistics</p>
             <div className="space-y-12">
               <div className="space-y-4">
                 <label className="text-whisper text-ink/60 font-black">Address String</label>
-                <input name="street" value={form.street} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent" required />
+                <input
+                  name="street"
+                  value={form.street}
+                  onChange={handleChange}
+                  className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent"
+                  required
+                />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-12">
                 <div className="space-y-4">
                   <label className="text-whisper text-ink/60 font-black">City</label>
-                  <input name="city" value={form.city} onChange={handleChange}
-                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent" required />
+                  <input
+                    name="city"
+                    value={form.city}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent"
+                    required
+                  />
                 </div>
                 <div className="space-y-4">
                   <label className="text-whisper text-ink/60 font-black">Province</label>
-                  <input name="state" value={form.state} onChange={handleChange}
-                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent" required />
+                  <input
+                    name="state"
+                    value={form.state}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent"
+                    required
+                  />
                 </div>
                 <div className="space-y-4">
                   <label className="text-whisper text-ink/60 font-black">Postal</label>
-                  <input name="postalCode" value={form.postalCode} onChange={handleChange}
-                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent" required />
+                  <input
+                    name="postalCode"
+                    value={form.postalCode}
+                    onChange={handleChange}
+                    className="w-full bg-transparent border-b border-border py-4 text-whisper font-bold focus:outline-none focus:border-accent"
+                    required
+                  />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Payment Protocol */}
           <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
             <p className="text-whisper mb-12">03 . Protocol</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
@@ -157,17 +190,24 @@ const CheckoutPage = () => {
                 { value: 'cod', label: 'Cash Settlement' },
                 { value: 'online', label: 'Digital Transfer' },
               ].map((pm) => (
-                <label key={pm.value}
+                <label
+                  key={pm.value}
                   className={`flex flex-col gap-4 p-8 border transition-all cursor-pointer ${
                     form.paymentMethod === pm.value
                       ? 'border-accent bg-accent/5'
                       : 'border-border opacity-40 hover:opacity-100'
-                  } interactive`}>
+                  } interactive`}
+                >
                   <div className="flex justify-between items-center">
                     <span className="text-whisper">{pm.label}</span>
-                    <input type="radio" name="paymentMethod" value={pm.value}
-                      checked={form.paymentMethod === pm.value} onChange={handleChange}
-                      className="accent-accent" />
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value={pm.value}
+                      checked={form.paymentMethod === pm.value}
+                      onChange={handleChange}
+                      className="accent-accent"
+                    />
                   </div>
                   <p className="text-whisper text-[10px] opacity-40">Standard logistics protocol for nationwide delivery.</p>
                 </label>
@@ -193,15 +233,27 @@ const CheckoutPage = () => {
                 </div>
               ))}
             </div>
-            <div className="border-t border-ink/10 pt-8 mb-12">
+            <div className="border-t border-ink/10 pt-8 mb-8">
               <div className="flex justify-between text-whisper text-2xl font-black">
                 <span>Total Due</span>
                 <span className="text-accent">Rs. {totalPrice.toLocaleString()}</span>
               </div>
             </div>
 
-            <button id="place-order-btn" type="submit" disabled={loading}
-              className="btn-primary w-full disabled:opacity-30">
+            <p className="text-[10px] text-ink/60 leading-relaxed mb-8">
+              By placing an order, you agree to receive order updates via WhatsApp and acknowledge our{' '}
+              <Link to="/privacy-policy" className="underline text-ink hover:text-accent">
+                Privacy Charter
+              </Link>
+              .
+            </p>
+
+            <button
+              id="place-order-btn"
+              type="submit"
+              disabled={loading}
+              className="btn-primary w-full disabled:opacity-30"
+            >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-canvas border-t-transparent rounded-full animate-spin mx-auto" />
               ) : (

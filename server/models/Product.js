@@ -18,7 +18,7 @@ const productSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['shirts', 'trousers', 'jackets', 'suits', 'accessories', 'footwear', 'other'],
+      enum: ['t-shirts', 'shirts', 'jeans', 'trousers', 'jackets', 'suits', 'accessories', 'footwear', 'other'],
       default: 'other',
     },
     subCategory: {
@@ -28,13 +28,13 @@ const productSchema = new mongoose.Schema(
     images: [
       {
         url: { type: String, required: true },
-        key: { type: String }, // S3 key for deletion
+        key: { type: String }, // S3 key or local filename for deletion
       },
     ],
     sizes: [
       {
         type: String,
-        enum: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'],
+        enum: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', '3XL', 'FREE SIZE'],
       },
     ],
     colors: [
@@ -55,12 +55,12 @@ const productSchema = new mongoose.Schema(
     tags: [String],
     reviews: [
       {
-        user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+        user: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', required: true },
         name: { type: String, required: true },
         rating: { type: Number, required: true, min: 1, max: 5 },
         comment: { type: String, required: true },
-        createdAt: { type: Date, default: Date.now }
-      }
+        createdAt: { type: Date, default: Date.now },
+      },
     ],
     averageRating: { type: Number, default: 0 },
     numReviews: { type: Number, default: 0 },

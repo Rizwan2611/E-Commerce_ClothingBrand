@@ -61,21 +61,21 @@ const LocationPage = () => {
               <div className="group interactive">
                 <p className="text-whisper text-[10px] text-accent mb-4 font-black">The Studio</p>
                 <p className="font-body text-ink text-sm leading-loose italic font-medium">
-                  {shopData.address || 'Void Sector, Karachi'}
+                  {shopData.address || 'Flagship Atelier, Mumbai'}
                 </p>
               </div>
               
               <div className="group interactive">
                 <p className="text-whisper text-[10px] text-accent mb-4 font-black">Voice Signature</p>
                 <a href={`tel:${shopData.phone}`} className="font-body text-ink text-sm italic hover:text-accent transition-colors font-medium">
-                  {shopData.phone || '+92 300 0000000'}
+                  {shopData.phone || '+91 22 0000 0000'}
                 </a>
               </div>
 
               <div className="group interactive">
                 <p className="text-whisper text-[10px] text-accent mb-4 font-black">Digital Inquiry</p>
                 <a href={`mailto:${shopData.email}`} className="font-body text-ink text-sm italic hover:text-accent transition-colors font-medium">
-                  {shopData.email || 'hello@voidculture.pk'}
+                  {shopData.email || 'concierge@urban.street'}
                 </a>
               </div>
             </div>

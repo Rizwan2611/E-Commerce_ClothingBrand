@@ -8,9 +8,11 @@ try {
 } catch (error) {
   console.warn('Twilio disabled (dev mode):', error.message);
 }
+
 const sendWhatsAppNotification = async (message) => {
   try {
     if (
+      !client ||
       !process.env.TWILIO_ACCOUNT_SID ||
       !process.env.TWILIO_AUTH_TOKEN ||
       process.env.TWILIO_ACCOUNT_SID === 'your_twilio_account_sid'
@@ -86,7 +88,10 @@ const sendWhatsAppToCustomer = async (number, message) => {
     }
 
     // Normalize to Indian E.164 format (+91XXXXXXXXXX)
-    const digits = number.replace(/[^0-9]/g, '');
+    const digits = String(number || '').replace(/[^0-9]/g, '');
+    if (!digits) {
+      return { success: false, error: 'Invalid customer phone number' };
+    }
     const e164 = digits.startsWith('91') ? `+${digits}` : `+91${digits}`;
 
     const result = await client.messages.create({
@@ -104,23 +109,23 @@ const sendWhatsAppToCustomer = async (number, message) => {
 
 const sendTrackingLinkNotification = async (order, trackingUrl) => {
   const message = `
-✨ *HABIBI BOUTIQUE | LOGISTICS PULSE*
+✨ *URBAN STREETWEAR | LOGISTICS PULSE*
 
-Your acquisition *${order.orderId}* has entered the heritage transit.
+Your acquisition *${order.orderId}* has entered the street transit.
 
 📍 *TRACK YOUR JOURNEY:*
 ${trackingUrl}
 
 We are committed to delivering your piece within our absolute 48-hour window.
 
-*Heritage . Identity . Future*
+*Street Culture . Identity . Future*
 `.trim();
 
   return sendWhatsAppToCustomer(order.customerDetails.phone, message);
 };
 
-module.exports = { 
-  sendNewOrderNotification, 
+module.exports = {
+  sendNewOrderNotification,
   sendOrderCancelledNotification,
-  sendTrackingLinkNotification 
+  sendTrackingLinkNotification,
 };

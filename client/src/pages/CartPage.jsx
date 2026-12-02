@@ -31,7 +31,7 @@ const CartPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
         {/* Cart Items */}
         <div className="lg:col-span-8 space-y-12">
-          {cart.map((item, i) => (
+          {cart.map((item) => (
             <div key={`${item.productId}-${item.size}-${item.color}`} className="flex flex-col sm:flex-row gap-12 border-b border-border pb-12 animate-fade-in">
               {/* Image */}
               <div className="w-40 aspect-[3/4] overflow-hidden border border-border grayscale hover:grayscale-0 transition-all duration-1000 shrink-0 cursor-pointer" onClick={() => navigate(`/product/${item.productId}`)}>

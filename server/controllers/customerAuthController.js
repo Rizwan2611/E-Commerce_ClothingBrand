@@ -1,23 +1,15 @@
-const jwt = require('jsonwebtoken');
 const Customer = require('../models/Customer');
 const asyncHandler = require('express-async-handler');
 
-const generateToken = (id) => {
-  return jwt.sign({ id, role: 'customer' }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  });
-};
-
-// @desc  Register a new customer
+// @desc  Sync customer profile details after Firebase registration
 // @route POST /api/auth/register
-// @access Public
+// @access Private (Firebase)
 const register = asyncHandler(async (req, res) => {
-  // We use this route to sync the profile details AFTER Firebase auth creation
   const { name, phone } = req.body;
-  
+
   if (req.customer) {
-    req.customer.name = name || req.customer.name;
-    req.customer.phone = phone || req.customer.phone;
+    if (name && typeof name === 'string') req.customer.name = name.trim();
+    if (phone && typeof phone === 'string') req.customer.phone = phone.trim();
     await req.customer.save();
   }
 
@@ -32,42 +24,9 @@ const register = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc  Login customer
-// @route POST /api/auth/login
-// @access Public
-const login = asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
-
-  if (!email || !password) {
-    return res.status(400).json({ success: false, message: 'Email and password are required' });
-  }
-
-  const customer = await Customer.findOne({ email }).select('+password');
-  if (!customer || !(await customer.comparePassword(password))) {
-    return res.status(401).json({ success: false, message: 'Invalid email or password' });
-  }
-
-  if (!customer.isActive) {
-    return res.status(403).json({ success: false, message: 'Account is deactivated' });
-  }
-
-  const token = generateToken(customer._id);
-
-  res.json({
-    success: true,
-    token,
-    customer: {
-      _id: customer._id,
-      name: customer.name,
-      email: customer.email,
-      phone: customer.phone,
-    },
-  });
-});
-
 // @desc  Get current customer profile
 // @route GET /api/auth/me
-// @access Private (Customer)
+// @access Private (Firebase)
 const getMe = asyncHandler(async (req, res) => {
   res.json({
     success: true,
@@ -81,4 +40,4 @@ const getMe = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { register, login, getMe };
+module.exports = { register, getMe };
